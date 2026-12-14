@@ -1,0 +1,11 @@
+Port {{ ssh_port }}
+PermitRootLogin {{ ssh_allow_root_login }}
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+X11Forwarding no
+AllowAgentForwarding no
+MaxAuthTries 5
+LoginGraceTime 30
+

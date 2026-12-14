@@ -1,0 +1,20 @@
+---
+- name: Install Fail2ban
+  ansible.builtin.apt:
+    name: fail2ban
+    state: present
+    update_cache: true
+- name: Configure SSH jail
+  ansible.builtin.template:
+    src: jail.local.j2
+    dest: /etc/fail2ban/jail.d/vps-deploy-kit.local
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart Fail2ban
+- name: Ensure Fail2ban is enabled
+  ansible.builtin.service:
+    name: fail2ban
+    enabled: true
+    state: started
+

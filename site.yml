@@ -1,0 +1,28 @@
+---
+- name: Configure a secure Ubuntu VPS
+  hosts: all
+  become: true
+  gather_facts: true
+  vars:
+    deploy_user: deploy
+    ssh_port: 22
+    ssh_allow_root_login: 'prohibit-password'
+    ssh_public_key: ''
+    firewall_allowed_tcp_ports: [22]
+    firewall_allowed_udp_ports: []
+  pre_tasks:
+    - name: Check supported operating system
+      ansible.builtin.assert:
+        that:
+          - ansible_distribution == 'Ubuntu'
+          - ansible_distribution_version is version('22.04', '>=')
+        fail_msg: 'This starter configuration supports Ubuntu 22.04 or newer.'
+    - name: Require an SSH public key
+      ansible.builtin.assert:
+        that: ssh_public_key | length > 20
+        fail_msg: 'Set ssh_public_key in inventory.yml before running the playbook.'
+  roles:
+    - ssh-hardening
+    - firewall
+    - fail2ban
+

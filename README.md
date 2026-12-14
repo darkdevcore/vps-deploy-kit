@@ -44,6 +44,28 @@ cd vps-deploy-kit
 cp inventory.example.yml inventory.yml
 ```
 
+Открой `inventory.yml` и укажи IP сервера, SSH-пользователя, путь к ключу и публичный SSH-ключ.
+
+Проверь доступ к серверу:
+
+```bash
+ansible all -m ping
+```
+
+Сначала выполни пробный запуск без изменений:
+
+```bash
+ansible-playbook --check --diff -i inventory.yml site.yml
+```
+
+Если план выглядит правильно, запусти настройку:
+
+```bash
+ansible-playbook -i inventory.yml site.yml
+```
+
+На первом этапе проект настраивает SSH, UFW и Fail2ban.
+
 После этого нужно открыть `inventory.yml` и указать IP сервера, пользователя и SSH-ключ.
 
 Запуск настройки:
