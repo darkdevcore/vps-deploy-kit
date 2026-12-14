@@ -44,6 +44,12 @@ cd vps-deploy-kit
 cp inventory.example.yml inventory.yml
 ```
 
+Установи необходимые коллекции Ansible:
+
+```bash
+ansible-galaxy collection install -r requirements.yml
+```
+
 Открой `inventory.yml` и укажи IP сервера, SSH-пользователя, путь к ключу и публичный SSH-ключ.
 
 Проверь доступ к серверу:
